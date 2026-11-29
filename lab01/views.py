@@ -1,6 +1,5 @@
 from django.shortcuts import render
 
-# Dane wspólne dla wszystkich stron (nagłówek i stopka)
 HOBBY_NAME = "IT i oglądanie filmów"
 AUTHOR = "Bartosz Lauer"
 
@@ -15,7 +14,6 @@ def home(request):
             "konkretną rzecz: raz piszę kod, raz stawiam serwer, a raz po prostu sprawdzam, "
             "jak działa coś, o czym przeczytałem rano. Wieczorem odpoczywam przy filmie."
         ),
-        # Główne hobby - IT, podzielone na to, czym się zajmuję
         "it_topics": [
             {
                 "name": "Programowanie",
@@ -51,7 +49,6 @@ def about(request):
             "Piszę kod, stawiam i utrzymuję systemy, "
             "a coraz więcej czasu poświęcam bezpieczeństwu: monitorowaniu i audytom."
         ),
-        # Technologie pogrupowane według obszaru
         "skill_groups": [
             {"name": "Programowanie", "items": ["Python", "Django", "HTML", "CSS", "Git"]},
             {"name": "Systemy", "items": ["Linux", "Docker", "Proxmox", "sieci"]},
@@ -93,8 +90,7 @@ def gallery(request):
          "note": "Zakochanie, które bardzo szybko przestaje być romantyczne.",
          "color": "#8a3a6a"},
     ]
-    # Plakaty: Wikipedia (miniatury plakatów kinowych)
-    # Gwiazdki liczone w widoku - template tylko je wyświetla
+
     for movie in movies:
         movie["stars"] = "★" * movie["rating"] + "☆" * (5 - movie["rating"])
 

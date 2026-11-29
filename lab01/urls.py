@@ -1,7 +1,7 @@
 from django.urls import path
 from . import views
 
-# Routing aplikacji - podpięty w Lab0/urls.py pod adresem "lab01/"
+# Routing aplikacji - podpięty w Lab0/urls.py pod adresem "lab1-i-lab2/"
 app_name = "lab01"
 
 urlpatterns = [

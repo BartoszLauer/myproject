@@ -3,14 +3,14 @@
    ============================================================ */
 
 :root {
-  --bg: #faf7f2;          /* jasne, kremowe tło */
+  --bg: #faf7f2;
   --white: #ffffff;
   --text: #2a2222;
   --muted: #7a6b66;
   --line: #e8e0d6;
-  --red: #b3001b;         /* akcent - krew */
+  --red: #b3001b;
   --red-dark: #8a0015;
-  --red-light: #fbe9eb;   /* tło przy hover */
+  --red-light: #fbe9eb;
   --radius: 8px;
   --font: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
   --font-horror: "Creepster", Impact, cursive;
@@ -287,13 +287,3 @@ mark {
 .poster-info p { color: var(--muted); font-size: .95rem; }
 .stars { display: block; margin-bottom: 4px; color: var(--red); letter-spacing: 2px; }
 
-
-/* ============================================================
-   TELEFON
-   ============================================================ */
-
-@media (max-width: 600px) {
-  h1 { font-size: 2rem; }
-  .logo { font-size: 1.6rem; }
-  .topic dt { flex-basis: 100%; }
-}
