@@ -1,0 +1,37 @@
+{% extends "lab1_i_lab2/base.html" %}
+{% load static %}
+
+{% block title %}Galeria{% endblock %}
+
+{% block content %}
+<h1>Galeria</h1>
+<p class="lead">Moje ulubione filmy, do których lubię wracać. Kliknij plakat, żeby zobaczyć więcej.</p>
+
+<section class="section">
+  <h2 class="section-title">Półka z filmami <small>{{ movies_count }}</small></h2>
+  <div class="posters">
+    {% for movie in movies %}
+      <a class="poster" href="{% url 'lab1_i_lab2:movie_detail' movie.pk %}">
+        <div class="poster-art">
+          {% if movie.poster %}
+            <img class="poster-img" src="{% static movie.poster %}" alt="Plakat filmu {{ movie.title }}" loading="lazy">
+          {% endif %}
+          <span class="poster-year">{{ movie.year }}</span>
+          <h3>{{ movie.title }}</h3>
+          <span class="poster-genre">{{ movie.genre }}</span>
+        </div>
+        <div class="poster-info">
+          <span class="stars" title="{{ movie.rating }}/5">{{ movie.stars }}</span>
+          {% if movie.watched %}
+            <span class="badge">obejrzany</span>
+          {% else %}
+            <span class="badge badge-todo">do obejrzenia</span>
+          {% endif %}
+        </div>
+      </a>
+    {% empty %}
+      <p class="lead">Na półce nie ma jeszcze żadnego filmu. Dodaj go w panelu admina.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

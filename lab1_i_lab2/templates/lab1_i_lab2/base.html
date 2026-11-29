@@ -8,16 +8,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Creepster&family=Space+Grotesk:wght@400;600&family=Space+Mono:wght@400;700&display=swap">
-  <link rel="stylesheet" href="{% static 'lab01/style.css' %}">
+  <link rel="stylesheet" href="{% static 'lab1_i_lab2/style.css' %}">
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="{% url 'lab01:home' %}">Moje <span>hobby</span></a>
+      <a class="logo" href="{% url 'lab1_i_lab2:home' %}">Moje <span>hobby</span></a>
       <nav class="menu">
-        <a href="{% url 'lab01:home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Start</a>
-        <a href="{% url 'lab01:about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">O mnie</a>
-        <a href="{% url 'lab01:gallery' %}" class="{% if request.resolver_match.url_name == 'gallery' %}active{% endif %}">Galeria</a>
+        <a href="{% url 'lab1_i_lab2:home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Start</a>
+        <a href="{% url 'lab1_i_lab2:about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">O mnie</a>
+        <a href="{% url 'lab1_i_lab2:gallery' %}" class="{% if request.resolver_match.url_name == 'gallery' %}active{% endif %}">Galeria</a>
       </nav>
     </div>
   </header>

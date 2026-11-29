@@ -231,7 +231,11 @@ mark {
 
 .poster {
   flex: 1 1 260px;
+  max-width: calc((100% - 48px) / 3); /* 3 w rzędzie, ostatni się nie rozciąga */
+  display: block;
   overflow: hidden;
+  color: var(--text);
+  text-decoration: none;
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -251,6 +255,7 @@ mark {
   justify-content: flex-end;
   padding: 18px;
   color: var(--white);
+  background: var(--text);
   isolation: isolate;
 }
 .poster-img {
@@ -285,5 +290,63 @@ mark {
 
 .poster-info { padding: 14px 18px 18px; }
 .poster-info p { color: var(--muted); font-size: .95rem; }
-.stars { display: block; margin-bottom: 4px; color: var(--red); letter-spacing: 2px; }
+.stars { display: block; margin-bottom: 6px; color: var(--red); letter-spacing: 2px; }
 
+/* obejrzany / do obejrzenia */
+.badge {
+  display: inline-block;
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: var(--red-light);
+  color: var(--red);
+  font-size: .8rem;
+  font-weight: 600;
+}
+.badge-todo { background: var(--line); color: var(--muted); }
+
+
+/* ============================================================
+   SZCZEGÓŁY FILMU (movie_detail.html)
+   ============================================================ */
+
+.detail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  margin-top: 24px;
+}
+.detail-poster { flex: 0 1 300px; }
+.detail-poster img {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .15);
+}
+.detail-info { flex: 1 1 360px; }
+.detail-info h2 { margin-top: 32px; }
+
+.facts {
+  margin: 24px 0 0;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.facts div {
+  display: flex;
+  gap: 16px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.facts div:last-child { border-bottom: none; }
+.facts dt { flex: 0 0 120px; color: var(--muted); }
+.facts dd { margin: 0; font-weight: 600; }
+.facts .stars { display: inline; }
+
+
+/* węższy ekran: 2 plakaty w rzędzie, telefon: 1 */
+@media (max-width: 900px) {
+  .poster { max-width: calc((100% - 24px) / 2); }
+}
+@media (max-width: 600px) {
+  .poster { max-width: none; }
+}

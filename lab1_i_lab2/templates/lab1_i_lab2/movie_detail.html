@@ -1,0 +1,40 @@
+{% extends "lab1_i_lab2/base.html" %}
+{% load static %}
+
+{% block title %}{{ movie.title }}{% endblock %}
+
+{% block content %}
+<a class="more" href="{% url 'lab1_i_lab2:gallery' %}">&larr; wróć do galerii</a>
+
+<article class="detail">
+  <div class="detail-poster">
+    {% if movie.poster %}
+      <img src="{% static movie.poster %}" alt="Plakat filmu {{ movie.title }}">
+    {% endif %}
+  </div>
+
+  <div class="detail-info">
+    <p class="hello">{{ movie.genre }}</p>
+    <h1>{{ movie.title }}</h1>
+
+    <dl class="facts">
+      <div><dt>Rok premiery</dt><dd>{{ movie.year }}</dd></div>
+      <div><dt>Gatunek</dt><dd>{{ movie.genre }}</dd></div>
+      <div><dt>Ocena</dt><dd><span class="stars">{{ movie.stars }}</span> {{ movie.rating }}/5</dd></div>
+      <div>
+        <dt>Status</dt>
+        <dd>
+          {% if movie.watched %}
+            <span class="badge">obejrzany</span>
+          {% else %}
+            <span class="badge badge-todo">do obejrzenia</span>
+          {% endif %}
+        </dd>
+      </div>
+    </dl>
+
+    <h2>O filmie</h2>
+    <p class="lead">{{ movie.description|linebreaksbr }}</p>
+  </div>
+</article>
+{% endblock %}

@@ -1,0 +1,80 @@
+[
+  {
+    "model": "lab1_i_lab2.movie",
+    "pk": 1,
+    "fields": {
+      "title": "Halloween",
+      "description": "Michael Myers i Haddonfield. Klasyk, od którego zaczęły się slashery.",
+      "year": 1978,
+      "watched": true,
+      "genre": "horror",
+      "rating": 5,
+      "poster": "lab1_i_lab2/posters/halloween.jpg"
+    }
+  },
+  {
+    "model": "lab1_i_lab2.movie",
+    "pk": 2,
+    "fields": {
+      "title": "Milczenie owiec",
+      "description": "Clarice Starling i Hannibal Lecter. Rozmowy przez szybę robią więcej niż niejedna scena akcji.",
+      "year": 1991,
+      "watched": true,
+      "genre": "thriller / horror",
+      "rating": 5,
+      "poster": "lab1_i_lab2/posters/milczenie.jpg"
+    }
+  },
+  {
+    "model": "lab1_i_lab2.movie",
+    "pk": 3,
+    "fields": {
+      "title": "Piła",
+      "description": "Dwóch ludzi przykutych w łazience i gra, z której nie ma dobrego wyjścia.",
+      "year": 2004,
+      "watched": true,
+      "genre": "horror",
+      "rating": 4,
+      "poster": "lab1_i_lab2/posters/pila.jpg"
+    }
+  },
+  {
+    "model": "lab1_i_lab2.movie",
+    "pk": 4,
+    "fields": {
+      "title": "Menu",
+      "description": "Kolacja w ekskluzywnej restauracji na wyspie, która z każdym daniem robi się dziwniejsza.",
+      "year": 2022,
+      "watched": true,
+      "genre": "horror / komedia",
+      "rating": 4,
+      "poster": "lab1_i_lab2/posters/menu.jpg"
+    }
+  },
+  {
+    "model": "lab1_i_lab2.movie",
+    "pk": 5,
+    "fields": {
+      "title": "Weapons",
+      "description": "Pewnej nocy prawie cała klasa znika z domów o tej samej godzinie.",
+      "year": 2025,
+      "watched": true,
+      "genre": "horror",
+      "rating": 5,
+      "poster": "lab1_i_lab2/posters/weapons.jpg"
+    }
+  },
+  {
+    "model": "lab1_i_lab2.movie",
+    "pk": 6,
+    "fields": {
+      "title": "Obsession",
+      "description": "Zakochanie, które bardzo szybko przestaje być romantyczne.",
+      "year": 2026,
+      "watched": true,
+      "genre": "horror",
+      "rating": 5,
+      "poster": "lab1_i_lab2/posters/obsession.jpg"
+    }
+  }
+]

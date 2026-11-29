@@ -1,4 +1,6 @@
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
+
+from .models import Movie
 
 HOBBY_NAME = "IT i oglądanie filmów"
 AUTHOR = "Bartosz Lauer"
@@ -36,7 +38,7 @@ def home(request):
             "i nowe, po których trudno zasnąć."
         ),
     }
-    return render(request, "lab01/home.html", context)
+    return render(request, "lab1_i_lab2/home.html", context)
 
 
 def about(request):
@@ -65,38 +67,31 @@ def about(request):
              "answer": "Horrory. Najlepiej takie, po których trudno zasnąć."},
         ],
     }
-    return render(request, "lab01/about.html", context)
+    return render(request, "lab1_i_lab2/about.html", context)
 
 
 def gallery(request):
-    """Galeria - plakaty ulubionych filmów."""
-    movies = [
-        {"title": "Halloween", "image": "lab01/posters/halloween.jpg", "year": 1978, "genre": "horror", "rating": 5,
-         "note": "Michael Myers i Haddonfield. Klasyk, od którego zaczęły się slashery.",
-         "color": "#c8641e"},
-        {"title": "Milczenie owiec", "image": "lab01/posters/milczenie.jpg", "year": 1991, "genre": "thriller / horror", "rating": 5,
-         "note": "Clarice Starling i Hannibal Lecter. Rozmowy przez szybę robią więcej niż niejedna scena akcji.",
-         "color": "#8a6a4a"},
-        {"title": "Piła", "image": "lab01/posters/pila.jpg", "year": 2004, "genre": "horror", "rating": 4,
-         "note": "Dwóch ludzi przykutych w łazience i gra, z której nie ma dobrego wyjścia.",
-         "color": "#9a2a2a"},
-        {"title": "Menu", "image": "lab01/posters/menu.jpg", "year": 2022, "genre": "horror / komedia", "rating": 4,
-         "note": "Kolacja w ekskluzywnej restauracji na wyspie, która z każdym daniem robi się dziwniejsza.",
-         "color": "#5a6b7a"},
-        {"title": "Weapons", "image": "lab01/posters/weapons.jpg", "year": 2025, "genre": "horror", "rating": 5,
-         "note": "Pewnej nocy prawie cała klasa znika z domów o tej samej godzinie.",
-         "color": "#4a5a8a"},
-        {"title": "Obsession", "image": "lab01/posters/obsession.jpg", "year": 2026, "genre": "horror", "rating": 5,
-         "note": "Zakochanie, które bardzo szybko przestaje być romantyczne.",
-         "color": "#8a3a6a"},
-    ]
-
-    for movie in movies:
-        movie["stars"] = "★" * movie["rating"] + "☆" * (5 - movie["rating"])
+    # lab 2: filmy z bazy, nie z listy w kodzie
+    # obejrzane najpierw, potem od najlepszej oceny
+    movies = Movie.objects.order_by("-watched", "-rating", "title")
 
     context = {
         "hobby_name": HOBBY_NAME,
         "author": AUTHOR,
         "movies": movies,
+        "movies_count": movies.count(),
     }
-    return render(request, "lab01/gallery.html", context)
+    return render(request, "lab1_i_lab2/gallery.html", context)
+
+
+def movie_detail(request, pk):
+    # pk przychodzi z adresu gallery/<int:pk>/
+    # brak filmu -> 404, a nie błąd 500
+    movie = get_object_or_404(Movie, pk=pk)
+
+    context = {
+        "hobby_name": HOBBY_NAME,
+        "author": AUTHOR,
+        "movie": movie,
+    }
+    return render(request, "lab1_i_lab2/movie_detail.html", context)
