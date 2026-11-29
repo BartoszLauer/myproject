@@ -1,3 +1,4 @@
+from django.http import Http404
 from django.shortcuts import get_object_or_404, render
 
 from .models import Movie
@@ -86,7 +87,12 @@ def gallery(request):
 
 def movie_detail(request, pk):
     # pk przychodzi z adresu gallery/<int:pk>/
-    movie = get_object_or_404(Movie, pk=pk)
+    try:
+        movie = get_object_or_404(Movie, pk=pk)
+    except Http404:
+        # moja strona 404 zamiast żółtej strony Django (status dalej 404)
+        context = {"hobby_name": HOBBY_NAME, "author": AUTHOR, "pk": pk}
+        return render(request, "lab1_i_lab2/404.html", context, status=404)
 
     context = {
         "hobby_name": HOBBY_NAME,
