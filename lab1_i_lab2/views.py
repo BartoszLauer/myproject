@@ -86,7 +86,6 @@ def gallery(request):
 
 def movie_detail(request, pk):
     # pk przychodzi z adresu gallery/<int:pk>/
-    # brak filmu -> 404, a nie błąd 500
     movie = get_object_or_404(Movie, pk=pk)
 
     context = {
