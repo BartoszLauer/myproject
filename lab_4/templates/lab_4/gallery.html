@@ -1,0 +1,71 @@
+{% extends "lab_4/base.html" %}
+{% load static %}
+
+{% block title %}Galeria{% endblock %}
+
+{% block content %}
+<h1>Galeria</h1>
+<p class="lead">Moje ulubione filmy, do których lubię wracać. Kliknij plakat, żeby zobaczyć więcej.</p>
+
+<section class="section api-panel" id="api-panel" data-api-url="{% url 'lab_4:api_movies' %}">
+  <h2 class="section-title">Filmy z API</h2>
+  <p class="lead">Wybierz filtr i kliknij „Wczytaj dane”. Filmy przyjdą z Django jako JSON, bez przeładowania strony.</p>
+
+  <div class="api-controls">
+    <label>
+      Status
+      <select id="filter-watched">
+        <option value="">wszystkie</option>
+        <option value="true">obejrzane</option>
+        <option value="false">do obejrzenia</option>
+      </select>
+    </label>
+    <label>
+      Gatunek
+      <select id="filter-genre">
+        <option value="">wszystkie</option>
+        <option value="horror">horror</option>
+        <option value="thriller">thriller</option>
+        <option value="komedia">komedia</option>
+      </select>
+    </label>
+    <button type="button" class="button" id="load-btn">Wczytaj dane</button>
+  </div>
+
+  <p class="api-status" id="api-status" role="status" aria-live="polite" hidden></p>
+  <p class="api-count" id="api-count" hidden></p>
+  <div class="posters" id="api-results"></div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Półka z filmami <small>{{ movies_count }}</small></h2>
+  <div class="posters">
+    {% for movie in movies %}
+      <a class="poster" href="{% url 'lab_4:movie_detail' movie.pk %}">
+        <div class="poster-art">
+          {% if movie.poster %}
+            <img class="poster-img" src="{% static movie.poster %}" alt="Plakat filmu {{ movie.title }}" loading="lazy">
+          {% endif %}
+          <span class="poster-year">{{ movie.year }}</span>
+          <h3>{{ movie.title }}</h3>
+          <span class="poster-genre">{{ movie.genre }}</span>
+        </div>
+        <div class="poster-info">
+          <span class="stars" title="{{ movie.rating }}/5">{{ movie.stars }}</span>
+          {% if movie.watched %}
+            <span class="badge">obejrzany</span>
+          {% else %}
+            <span class="badge badge-todo">do obejrzenia</span>
+          {% endif %}
+        </div>
+      </a>
+    {% empty %}
+      <p class="lead">Na półce nie ma jeszcze żadnego filmu. Dodaj go w panelu admina.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'lab_4/api.js' %}"></script>
+{% endblock %}
