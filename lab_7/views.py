@@ -85,7 +85,6 @@ def gallery(request):
         "author": AUTHOR,
         "movies": movies,
         "movies_count": movies.count(),
-        "form": MovieForm(),
     }
     return render(request, "lab_7/gallery.html", context)
 
@@ -145,28 +144,20 @@ def api_movies(request):
     return JsonResponse(data, json_dumps_params={"ensure_ascii": False})
 
 
+# ---------- LAB 7 ----------
+
 @require_POST
 def api_add_movie(request):
-    # lab 7: ten widok ZMIENIA dane -> tylko POST i token CSRF
-    # token sprawdza CsrfViewMiddleware zanim tu wejdzie, bez tokenu Django zwraca 403
-    # NIE dawać @csrf_exempt
+    # lab 7 CSRF: zapis filmu. Token sprawdza Django (CsrfViewMiddleware),
+    # bez tokenu albo ze złym tokenem -> 403. Nie dawać @csrf_exempt!
     form = MovieForm(request.POST)
     if not form.is_valid():
         return JsonResponse({"errors": form.errors}, status=400)
-
     movie = form.save()
-    data = {
-        "id": movie.pk,
-        "title": movie.title,      # tytuł idzie jako zwykły tekst, JS wstawia go przez textContent
-        "url": reverse("lab_7:movie_detail", args=[movie.pk]),
-    }
-    return JsonResponse(data, status=201, json_dumps_params={"ensure_ascii": False})
+    return JsonResponse({"id": movie.pk, "title": movie.title}, status=201)
 
 
 @require_GET
 def cors_test(request):
-    # lab 7: endpoint tylko do odczytu do testu CORS (test-cors.html z innego portu)
-    return JsonResponse({
-        "message": "Odpowiedz z Django",
-        "status": "ok",
-    })
+    # lab 7 CORS: prosty endpoint tylko do odczytu, wołany z test-cors.html z innego portu
+    return JsonResponse({"message": "Odpowiedz z Django", "status": "ok"})

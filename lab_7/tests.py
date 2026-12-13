@@ -8,7 +8,7 @@ XSS = "<script>alert('XSS')</script>"
 
 
 # lab 7: testy bezpieczeństwa -> python manage.py test lab_7
-class XssTests(TestCase):
+class XssTests(TestCase):          # ZADANIE 1
     def setUp(self):
         Movie.objects.create(title=XSS, description=XSS, year=2026, genre="test", rating=3)
 
@@ -29,7 +29,7 @@ class XssTests(TestCase):
         self.assertEqual(data["items"][0]["title"], XSS)
 
 
-class CsrfTests(TestCase):
+class CsrfTests(TestCase):         # ZADANIE 2
     def setUp(self):
         # enforce_csrf_checks=True -> klient testowy sprawdza CSRF tak jak przeglądarka
         self.client = Client(enforce_csrf_checks=True)
@@ -72,7 +72,7 @@ class CsrfTests(TestCase):
         self.assertIn("django.middleware.csrf.CsrfViewMiddleware", settings.MIDDLEWARE)
 
 
-class CorsTests(TestCase):
+class CorsTests(TestCase):         # ZADANIE 3
     url = "/lab-7/api/cors-test/"
 
     def test_allowed_origin_gets_header(self):
@@ -94,7 +94,7 @@ class CorsTests(TestCase):
         self.assertNotIn("Access-Control-Allow-Origin", response)
 
 
-class CookieTests(TestCase):
+class CookieTests(TestCase):       # ZADANIE 4
     def test_session_cookie_settings(self):
         self.assertTrue(settings.SESSION_COOKIE_HTTPONLY)
         self.assertEqual(settings.SESSION_COOKIE_SAMESITE, "Lax")

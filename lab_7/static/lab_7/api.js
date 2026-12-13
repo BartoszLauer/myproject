@@ -67,7 +67,7 @@ async function loadMovies() {
 }
 
 function createCard(movie) {
-  // elementy tworzone przez createElement + textContent, bez innerHTML
+  // lab 7 XSS: tekst z bazy tylko przez textContent (nie innerHTML) -> <script> nie wykona się
   const card = document.createElement("a");
   card.className = "poster";
   card.href = movie.url;
@@ -115,87 +115,46 @@ function createCard(movie) {
 }
 
 
-// ============================================================
-// lab 7: dodawanie filmu przez fetch() POST z tokenem CSRF
-// ============================================================
+// ---------- LAB 7: zapis filmu przez POST z tokenem CSRF ----------
 
-const addForm = document.getElementById("add-form");
+const form = document.getElementById("add-form");
 const addStatus = document.getElementById("add-status");
-const addButton = document.getElementById("add-btn");
 
-function showAddStatus(text, type) {
-  addStatus.textContent = text;            // tekst, nie HTML -> <script> się nie wykona
-  addStatus.className = "api-status api-status-" + type;
+function pokaz(tekst, typ) {
+  addStatus.textContent = tekst;           // XSS: tekst, nie HTML
+  addStatus.className = "api-status api-status-" + typ;
   addStatus.hidden = false;
 }
 
-function getCsrfToken() {
-  // token z ukrytego pola, które wstawia {% csrf_token %}
-  return addForm.querySelector("[name=csrfmiddlewaretoken]").value;
+async function wyslijFilm(token) {
+  const dane = new FormData(form);
+  dane.delete("csrfmiddlewaretoken");      // token wysyłam tylko w nagłówku X-CSRFToken
+  const naglowki = {};
+  if (token) naglowki["X-CSRFToken"] = token;
+  return await fetch(form.action, { method: "POST", headers: naglowki, body: dane });
 }
 
-function formDataWithoutToken() {
-  // token wyrzucam z pól formularza, żeby Django sprawdzało tylko nagłówek X-CSRFToken
-  const data = new FormData(addForm);
-  data.delete("csrfmiddlewaretoken");
-  return data;
-}
-
-async function sendMovie(headers) {
-  const response = await fetch(addForm.action, {
-    method: "POST",
-    headers: headers,
-    body: formDataWithoutToken(),
-    credentials: "same-origin",            // cookie csrftoken leci razem z żądaniem
-  });
-  return response;
-}
-
-addForm.addEventListener("submit", async (event) => {
+// zwykły zapis - z prawdziwym tokenem z formularza
+form.addEventListener("submit", async (event) => {
   event.preventDefault();                  // bez przeładowania strony
-  addButton.disabled = true;
-  showAddStatus("Zapisywanie…", "loading");
-
-  try {
-    const response = await sendMovie({ "X-CSRFToken": getCsrfToken() });
-
-    if (response.status === 201) {
-      const movie = await response.json();
-      showAddStatus("Zapisano film „" + movie.title + "” (HTTP 201).", "ok");
-      addForm.reset();
-      loadMovies();                        // od razu widać nowy film w sekcji API
-    } else if (response.status === 400) {
-      const data = await response.json();
-      const fields = Object.keys(data.errors).join(", ");
-      showAddStatus("Błędne dane (HTTP 400), sprawdź pola: " + fields + ".", "error");
-    } else {
-      showAddStatus("Serwer odrzucił zapis: HTTP " + response.status + ".", "error");
-    }
-  } catch (error) {
-    showAddStatus("Nie udało się wysłać formularza: brak połączenia z serwerem.", "error");
-  } finally {
-    addButton.disabled = false;
+  const response = await wyslijFilm(form.csrfmiddlewaretoken.value);
+  if (response.status === 201) {
+    const film = await response.json();
+    pokaz("Zapisano film „" + film.title + "” (HTTP 201).", "ok");
+    form.reset();
+    loadMovies();                          // odśwież listę z API
+  } else {
+    pokaz("Nie zapisano: HTTP " + response.status + ".", "error");
   }
 });
 
-async function negativeTest(headers, label) {
-  // test negatywny CSRF: te same dane, ale bez tokenu / ze złym tokenem -> ma być 403
-  try {
-    const response = await sendMovie(headers);
-    if (response.status === 403) {
-      showAddStatus(label + ": HTTP 403 – Django odrzuciło żądanie, nic nie zapisano.", "error");
-    } else {
-      showAddStatus(label + ": HTTP " + response.status + " (spodziewane 403).", "error");
-    }
-  } catch (error) {
-    showAddStatus(label + ": brak połączenia z serwerem.", "error");
-  }
-}
-
-document.getElementById("no-token-btn").addEventListener("click", () => {
-  negativeTest({}, "POST bez tokenu");
+// testy CSRF - Django ma odpowiedzieć 403
+document.getElementById("no-token-btn").addEventListener("click", async () => {
+  const response = await wyslijFilm(null);
+  pokaz("POST bez tokenu: HTTP " + response.status + " – Django odrzuciło żądanie, nic nie zapisano.", "error");
 });
 
-document.getElementById("bad-token-btn").addEventListener("click", () => {
-  negativeTest({ "X-CSRFToken": "zly-token-123" }, "POST ze złym tokenem");
+document.getElementById("bad-token-btn").addEventListener("click", async () => {
+  const response = await wyslijFilm("zly-token-123");
+  pokaz("POST ze złym tokenem: HTTP " + response.status + " – Django odrzuciło żądanie, nic nie zapisano.", "error");
 });

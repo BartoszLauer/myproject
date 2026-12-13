@@ -37,11 +37,12 @@
   <div class="posters" id="api-results"></div>
 </section>
 
+{# ---------- LAB 7: formularz zapisu (CSRF) ---------- #}
 <section class="section add-panel" id="add-panel">
   <h2 class="section-title">Dodaj film</h2>
-  <p class="lead">Lab 7: zapis idzie przez fetch() metodą POST, a token CSRF leci w nagłówku X-CSRFToken.</p>
+  <p class="lead">Zapis idzie przez fetch() metodą POST, a token CSRF leci w nagłówku X-CSRFToken.</p>
 
-  {# lab 7: csrf_token = ukryte pole z tokenem + cookie csrftoken, bez tego Django da 403 #}
+  {# lab 7 CSRF: csrf_token dodaje ukryte pole z tokenem #}
   <form id="add-form" class="add-form" method="post" action="{% url 'lab_7:api_add_movie' %}">
     {% csrf_token %}
     <label class="wide">
@@ -76,7 +77,7 @@
     </label>
     <div class="add-buttons">
       <button type="submit" class="button" id="add-btn">Zapisz film</button>
-      {# lab 7: testy negatywne CSRF - te żądania mają dostać 403 #}
+      {# lab 7: testy CSRF - te dwa mają dostać 403 #}
       <button type="button" class="button button-ghost" id="no-token-btn">Test: POST bez tokenu</button>
       <button type="button" class="button button-ghost" id="bad-token-btn">Test: POST ze złym tokenem</button>
     </div>

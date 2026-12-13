@@ -42,7 +42,7 @@ python manage.py runserver
 Test CORS (drugi terminal, inny port = inny origin):
 
 ```bash
-cd cors_test
+cd lab_7/cors_test
 python -m http.server 5500
 ```
 

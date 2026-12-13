@@ -135,7 +135,7 @@ MAILERS = {
 
 
 # ============================================================
-# lab 7: CORS - kto z INNEGO originu może odczytać odpowiedź API
+# lab 7 - ZADANIE 3: CORS - kto z INNEGO originu może odczytać odpowiedź API
 # ============================================================
 # tylko mój plik test-cors.html odpalony z http://127.0.0.1:5500, nic więcej (bez CORS_ALLOW_ALL_ORIGINS)
 CORS_ALLOWED_ORIGINS = [
@@ -146,7 +146,7 @@ CORS_URLS_REGEX = r"^/lab-7/api/.*$"
 
 
 # ============================================================
-# lab 7: cookie sesji i CSRF
+# lab 7 - ZADANIE 4: cookie sesji i CSRF
 # ============================================================
 # na PythonAnywhere jest HTTPS, lokalnie runserver chodzi po zwykłym HTTP
 ON_PYTHONANYWHERE = "PYTHONANYWHERE_DOMAIN" in os.environ or "pythonanywhere" in str(BASE_DIR)
