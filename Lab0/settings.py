@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -39,13 +40,16 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'lab1_i_lab2',
     'lab_4',
+    'lab_7',
+    'corsheaders',  # lab 7: pip install django-cors-headers
 ]
 
 MIDDLEWARE = [
+    'corsheaders.middleware.CorsMiddleware',  # lab 7: jak najwyżej, przed CommonMiddleware
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
-    'django.middleware.csrf.CsrfViewMiddleware',
+    'django.middleware.csrf.CsrfViewMiddleware',  # lab 7: ochrona CSRF - NIE usuwać
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
@@ -128,3 +132,27 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+
+# ============================================================
+# lab 7: CORS - kto z INNEGO originu może odczytać odpowiedź API
+# ============================================================
+# tylko mój plik test-cors.html odpalony z http://127.0.0.1:5500, nic więcej (bez CORS_ALLOW_ALL_ORIGINS)
+CORS_ALLOWED_ORIGINS = [
+    "http://127.0.0.1:5500",
+]
+# nagłówki CORS tylko dla API z lab 7, reszta strony bez zmian
+CORS_URLS_REGEX = r"^/lab-7/api/.*$"
+
+
+# ============================================================
+# lab 7: cookie sesji i CSRF
+# ============================================================
+# na PythonAnywhere jest HTTPS, lokalnie runserver chodzi po zwykłym HTTP
+ON_PYTHONANYWHERE = "PYTHONANYWHERE_DOMAIN" in os.environ or "pythonanywhere" in str(BASE_DIR)
+
+SESSION_COOKIE_HTTPONLY = True        # JS (document.cookie) nie odczyta sessionid
+SESSION_COOKIE_SAMESITE = "Lax"       # cookie nie leci przy POST z obcej strony
+SESSION_COOKIE_SECURE = ON_PYTHONANYWHERE   # tylko przez HTTPS; lokalnie False, bo inaczej logowanie nie działa
+CSRF_COOKIE_SAMESITE = "Lax"
+CSRF_COOKIE_SECURE = ON_PYTHONANYWHERE

@@ -34,20 +34,19 @@ function buildUrl() {
 async function loadMovies() {
   results.replaceChildren();          // czyścimy poprzednie wyniki
   countBox.hidden = true;
-  showStatus("Ładowanie danych…", "loading");
+  showStatus("Ładowanie danych…", "loading"); //łądowanie
   button.disabled = true;
 
   try {
     const response = await fetch(buildUrl(), { headers: { Accept: "application/json" } });
 
-    // fetch nie rzuca błędu przy 404/500, dlatego sprawdzamy response.ok
     if (!response.ok) {
       throw new Error("serwer zwrócił błąd HTTP " + response.status);
     }
 
     const data = await response.json();   // tekst JSON -> obiekt JS
 
-    if (data.items.length === 0) {
+    if (data.items.length === 0) { //puste linie
       showStatus("Brak filmów dla wybranego filtra.", "empty");
       return;
     }

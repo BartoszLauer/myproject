@@ -105,10 +105,9 @@ def movie_detail(request, pk):
 
 
 def api_movies(request):
-    # lab 4: te same filmy co w galerii, ale jako JSON dla fetch() w JS
     movies = Movie.objects.order_by("-watched", "-rating", "title")
 
-    # filtr ?watched=true / ?watched=false -> ORM, nie ukrywanie w przeglądarce
+   ## ORM
     watched = request.GET.get("watched", "")
     if watched == "true":
         movies = movies.filter(watched=True)
@@ -117,7 +116,6 @@ def api_movies(request):
     elif watched != "":
         return JsonResponse({"error": "Parametr watched musi mieć wartość true albo false."}, status=400)
 
-    # filtr ?genre=thriller -> icontains łapie też "thriller / horror"
     genre = request.GET.get("genre", "").strip()
     if genre:
         movies = movies.filter(genre__icontains=genre)
@@ -141,5 +139,4 @@ def api_movies(request):
         "filters": {"watched": watched or None, "genre": genre or None},
         "items": items,
     }
-    # ensure_ascii=False -> polskie znaki czytelne po otwarciu endpointu w przeglądarce
     return JsonResponse(data, json_dumps_params={"ensure_ascii": False})

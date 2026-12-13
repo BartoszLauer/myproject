@@ -1,0 +1,12 @@
+{% extends "lab_7/base.html" %}
+
+{% block title %}Nie znaleziono{% endblock %}
+
+{% block content %}
+<section class="not-found">
+  <p class="not-found-code">404</p>
+  <h1>Tego filmu nie ma na półce</h1>
+  <p class="lead">Film o numerze {{ pk }} nie istnieje albo został usunięty.</p>
+  <a class="more" href="{% url 'lab_7:gallery' %}">&larr; wróć do galerii</a>
+</section>
+{% endblock %}

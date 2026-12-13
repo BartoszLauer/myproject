@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Test CORS – lab 7</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; }
+    button { padding: 8px 18px; font: inherit; cursor: pointer; }
+    pre { padding: 12px; background: #f4f1ec; border-radius: 6px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <!-- lab 7: ten plik odpalam z INNEGO portu niż Django (5500 zamiast 8000) = inny origin -->
+  <h1>Test CORS</h1>
+  <p>Origin tej strony: <strong id="origin"></strong></p>
+  <p>Endpoint Django: <code id="endpoint"></code></p>
+
+  <button id="check">Sprawdz CORS</button>
+  <pre id="result"></pre>
+
+  <script>
+    const url = "http://127.0.0.1:8000/lab-7/api/cors-test/";
+    document.querySelector("#origin").textContent = location.origin;
+    document.querySelector("#endpoint").textContent = url;
+
+    document.querySelector("#check").onclick = async () => {
+      try {
+        const response = await fetch(url);
+        const data = await response.json();
+        // tekst, nie HTML - tak samo jak w aplikacji
+        document.querySelector("#result").textContent =
+          "HTTP " + response.status + "\n" + JSON.stringify(data);
+      } catch (error) {
+        // przy braku zgody CORS przeglądarka nie da skryptowi odczytać odpowiedzi -> TypeError
+        document.querySelector("#result").textContent =
+          "Blad odczytu odpowiedzi: " + error;
+      }
+    };
+  </script>
+</body>
+</html>

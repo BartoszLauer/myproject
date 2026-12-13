@@ -4,6 +4,7 @@ from django.shortcuts import render
 LABY = [
     {"nazwa": "Lab 1 i Lab 2", "opis": "Moje hobby", "url": "/lab1-i-lab2/"},
     {"nazwa": "Lab 4", "opis": "Django API + fetch()", "url": "/lab-4/"},
+    {"nazwa": "Lab 7", "opis": "Bezpieczeństwo: XSS, CSRF, CORS", "url": "/lab-7/"},
 ]
 
 

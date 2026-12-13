@@ -1,0 +1,119 @@
+{% extends "lab_7/base.html" %}
+{% load static %}
+
+{% block title %}Galeria{% endblock %}
+
+{% block content %}
+<h1>Galeria</h1>
+<p class="lead">Moje ulubione filmy, do których lubię wracać. Kliknij plakat, żeby zobaczyć więcej.</p>
+
+<section class="section api-panel" id="api-panel" data-api-url="{% url 'lab_7:api_movies' %}">
+  <h2 class="section-title">Filmy z API</h2>
+  <p class="lead">Wybierz filtr i kliknij „Wczytaj dane”. Filmy przyjdą z Django jako JSON, bez przeładowania strony.</p>
+
+  <div class="api-controls">
+    <label>
+      Status
+      <select id="filter-watched">
+        <option value="">wszystkie</option>
+        <option value="true">obejrzane</option>
+        <option value="false">do obejrzenia</option>
+      </select>
+    </label>
+    <label>
+      Gatunek
+      <select id="filter-genre">
+        <option value="">wszystkie</option>
+        <option value="horror">horror</option>
+        <option value="thriller">thriller</option>
+        <option value="komedia">komedia</option>
+      </select>
+    </label>
+    <button type="button" class="button" id="load-btn">Wczytaj dane</button>
+  </div>
+
+  <p class="api-status" id="api-status" role="status" aria-live="polite" hidden></p>
+  <p class="api-count" id="api-count" hidden></p>
+  <div class="posters" id="api-results"></div>
+</section>
+
+<section class="section add-panel" id="add-panel">
+  <h2 class="section-title">Dodaj film</h2>
+  <p class="lead">Lab 7: zapis idzie przez fetch() metodą POST, a token CSRF leci w nagłówku X-CSRFToken.</p>
+
+  {# lab 7: csrf_token = ukryte pole z tokenem + cookie csrftoken, bez tego Django da 403 #}
+  <form id="add-form" class="add-form" method="post" action="{% url 'lab_7:api_add_movie' %}">
+    {% csrf_token %}
+    <label class="wide">
+      Tytuł
+      <input type="text" name="title" maxlength="200" required>
+    </label>
+    <label>
+      Gatunek
+      <input type="text" name="genre" maxlength="50" placeholder="np. horror" required>
+    </label>
+    <label>
+      Rok premiery
+      <input type="number" name="year" min="1888" max="2100" value="2026" required>
+    </label>
+    <label>
+      Ocena
+      <select name="rating">
+        <option value="5">5</option>
+        <option value="4">4</option>
+        <option value="3">3</option>
+        <option value="2">2</option>
+        <option value="1">1</option>
+      </select>
+    </label>
+    <label class="check">
+      <input type="checkbox" name="watched" checked>
+      obejrzany
+    </label>
+    <label class="wide">
+      Opis
+      <textarea name="description" rows="3" required></textarea>
+    </label>
+    <div class="add-buttons">
+      <button type="submit" class="button" id="add-btn">Zapisz film</button>
+      {# lab 7: testy negatywne CSRF - te żądania mają dostać 403 #}
+      <button type="button" class="button button-ghost" id="no-token-btn">Test: POST bez tokenu</button>
+      <button type="button" class="button button-ghost" id="bad-token-btn">Test: POST ze złym tokenem</button>
+    </div>
+  </form>
+
+  <p class="api-status" id="add-status" role="status" aria-live="polite" hidden></p>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Półka z filmami <small>{{ movies_count }}</small></h2>
+  <div class="posters">
+    {% for movie in movies %}
+      <a class="poster" href="{% url 'lab_7:movie_detail' movie.pk %}">
+        <div class="poster-art">
+          {% if movie.poster %}
+            <img class="poster-img" src="{% static movie.poster %}" alt="Plakat filmu {{ movie.title }}" loading="lazy">
+          {% endif %}
+          <span class="poster-year">{{ movie.year }}</span>
+          <h3>{{ movie.title }}</h3>
+          <span class="poster-genre">{{ movie.genre }}</span>
+        </div>
+        <div class="poster-info">
+          <span class="stars" title="{{ movie.rating }}/5">{{ movie.stars }}</span>
+          {% if movie.watched %}
+            <span class="badge">obejrzany</span>
+          {% else %}
+            <span class="badge badge-todo">do obejrzenia</span>
+          {% endif %}
+        </div>
+      </a>
+    {% empty %}
+      <p class="lead">Na półce nie ma jeszcze żadnego filmu. Dodaj go formularzem wyżej.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'lab_7/api.js' %}"></script>
+{% endblock %}
